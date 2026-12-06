@@ -9,7 +9,7 @@
 
 **Version:** 2.6.10 · **Author:** Quantum Core Institute · **License:** Apache-2.0 ([LICENSE](LICENSE))
 
-2.6.9 is the neutral-instrument release: the title is CBOM Benchmark, the comparison has five columns, and a results revision no longer needs a release owner. See [CHANGELOG.md](CHANGELOG.md).
+2.6.10 adds fixtures for ownership, application boundaries, library links, and image evidence. They are not in the answer key. The 410-finding score is unchanged. See [CHANGELOG.md](CHANGELOG.md).
 
 [Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Submit results](THIRD_PARTY.md) · [Contract](CONTRACT.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
 
