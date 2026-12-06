@@ -19,7 +19,8 @@ Matching rules (also in README):
   * Declared scopes: a file-level rule (glob) removes that file's findings and its false positives;
     a rule naming finding ids or a certificate role removes those findings only.
   * A reported (file, family) pair that matches no finding and isn't in also_ok is a
-    FALSE POSITIVE. Names the normalizer can't classify (padding schemes, RNGs, etc.)
+    FALSE POSITIVE within the scored corpus. Unpromoted fixtures are judged
+    by their own sections. Names the normalizer can't classify (padding schemes, RNGs, etc.)
     are listed as UNRECOGNIZED for manual review and not scored.
 """
 from __future__ import annotations
@@ -34,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_expected import resolve  # noqa: E402
 from cbomlib import FAMILIES, display_name, expected_quantum_level, iter_crypto_findings_ctx, load_json, same_file  # noqa: E402
+from corpus_scope import is_unpromoted  # noqa: E402
 import actionability as act  # noqa: E402
 import libraries as libs  # noqa: E402
 import datetime as dt  # noqa: E402
@@ -303,7 +305,11 @@ def score(bom: dict, tolerance: int = 1, policy: str = "nist", as_of: dt.date = 
             why = scope_reason(next(f for f in gt["findings"] if f["id"] == r["id"]), scope, mat_idx)
             (oos.append({**r, "scope_reason": why}) if why else keep.append(r))
         results = keep
+    shipped_corpus = truth is None and (corpus is None or corpus.resolve() == CORPUS.resolve())
+
     def file_out_of_scope(path):
+        if shipped_corpus and is_unpromoted(path):
+            return True
         # Only file-level rules (globs) say the scanner doesn't read a file. Excluding a finding by
         # id or certificate role removes that finding, never the other reports in its file.
         return bool(scope) and scope_reason({"id": "", "file": path}, scope, {}) is not None

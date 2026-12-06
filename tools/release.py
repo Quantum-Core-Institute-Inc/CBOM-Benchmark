@@ -12,6 +12,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from corpus_scope import is_unpromoted
+
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = (ROOT / "VERSION").read_text().strip()
 # Results-only revision of VERSION (VERSIONING.md): results were added to the published set and
@@ -34,7 +36,8 @@ METHODOLOGY = _methodology()
 
 # Everything that decides how a CBOM turns into numbers.
 SCORER_FILES = ["tools/score.py", "tools/cbomlib.py", "tools/actionability.py", "tools/libraries.py",
-                "tools/truth.py", "tools/assetfacts.py", "tools/policy.py", "rubric/actionability.json"]
+                "tools/truth.py", "tools/assetfacts.py", "tools/policy.py", "rubric/actionability.json",
+                "tools/corpus_scope.py"]
 ANSWER_KEY_FILES = ["expected/ground_truth.json", "expected/libraries.json"]
 
 
@@ -49,17 +52,11 @@ def _sha(paths, short=16) -> str:
     return h.hexdigest()[:short]
 
 
-# Additive fixtures that are not in the answer key. They are scored by their
-# own sections. Including them in the corpus hash makes every fixture PR fail
-# the stamp check. Promote a directory into the scored corpus by removing it
-# from this set when its findings join the answer key.
-UNPROMOTED = {"ownership", "apps", "images"}
-
 def corpus_sha() -> str:
-    files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "corpus").rglob("*")
+    files = sorted(rel for p in (ROOT / "corpus").rglob("*")
                    if p.is_file() and "__pycache__" not in p.parts
-                   and p.relative_to(ROOT / "corpus").parts[0] not in {"custom", *UNPROMOTED}
-                   and "liblink" not in p.parts)
+                   if not (rel := p.relative_to(ROOT).as_posix()).startswith("corpus/custom/")
+                   and not is_unpromoted(rel))
     return _sha(files)
 
 

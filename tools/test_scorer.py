@@ -9,6 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cbomlib import load_json, make_component  # noqa: E402
+from corpus_scope import is_unpromoted  # noqa: E402
+from release import shipped_finding_ids  # noqa: E402
 from score import score  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +73,30 @@ def main() -> int:
                                             [{"location": "corpus/negatives/assets/upload_validator_fake.pem"}]))
     rep = score(bom)
     ok &= check("algorithm invented for fake PEM -> negative-control FP", rep["summary"]["negatives"]["false_positives"] == 1)
+
+    # Each additive fixture stays in its own section. Sharing its basename or
+    # a directory component elsewhere does not make a primary file unscored.
+    fixtures = (
+        "corpus/apps/auth/login.py", "corpus/deps/liblink/pay.py",
+        "corpus/images/openssl-flat/usr/lib/x86_64-linux-gnu/libssl.so.3",
+        "corpus/ownership/owned/app.py",
+    )
+    bom["components"].extend(
+        make_component(f"x-fixture-{i}", "SHA-256", {}, [{"location": path, "line": 1}])
+        for i, path in enumerate(fixtures)
+    )
+    rep = score(bom, custom="exclude")
+    ok &= check("unpromoted fixtures do not change precision or the denominator",
+                rep["summary"]["all/all"]["expected"] == len(shipped_finding_ids())
+                and rep["summary"]["all/all"]["false_positives"] == 1
+                and rep["false_positives"][0]["negative_control"]
+                and not is_unpromoted("corpus/deps/liblink-extra/pay.py")
+                and not is_unpromoted("corpus/tier1/liblink/pay.py"))
+    # A supplied answer key keeps its own false-positive scope.
+    gt = load_json(ROOT / "expected" / "ground_truth.resolved.json")
+    custom_rep = score(bom, truth=gt)
+    ok &= check("an explicit answer key still judges the same paths",
+                set(fixtures).issubset({fp["file"] for fp in custom_rep["false_positives"]}))
 
     # OpenSSL-named suite in a protocol component still matches the IANA ground truth.
     bom = copy.deepcopy(REF)
