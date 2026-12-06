@@ -34,7 +34,7 @@ TIERS = [("1. Direct", {1}), ("2. Indirection", {2}), ("3. Cross-file", {3}), ("
          ("Mixed files", {"mixed"}), ("System fixture", {"system"}), ("Dead code", {"deadcode"})]
 
 
-MUST_MATCH = ("release", "methodology", "answer_key", "corpus", "scorer", "policy")
+MUST_MATCH = ("methodology", "answer_key", "corpus", "scorer", "policy")  # release is a label, not a gate
 
 
 def eligibility(cols: dict[str, dict], allow_scoped: bool = False) -> list[str]:
