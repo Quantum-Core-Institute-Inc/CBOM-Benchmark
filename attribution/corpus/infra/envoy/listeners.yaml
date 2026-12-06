@@ -1,0 +1,65 @@
+static_resources:
+  clusters:
+    - name: local-backend
+      type: STATIC
+      connect_timeout: 1s
+      load_assignment:
+        cluster_name: local-backend
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: 127.0.0.1
+                      port_value: 18080
+  listeners:
+    - name: legacy-listener
+      address:
+        socket_address:
+          address: 127.0.0.1
+          port_value: 8443
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_0
+                  cipher_suites: [ECDHE-RSA-AES128-SHA]
+                tls_certificates:
+                  - certificate_chain:
+                      filename: /etc/envoy/tls/fixture-cert.pem
+                    private_key:
+                      filename: /etc/envoy/tls/fixture-key.pem
+          filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: fixture
+                cluster: local-backend
+    - name: modern-listener
+      address:
+        socket_address:
+          address: 127.0.0.1
+          port_value: 9443
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_2
+                  tls_maximum_protocol_version: TLSv1_3
+                tls_certificate_sds_secret_configs:
+                  - name: remote-certificate
+                    sds_config:
+                      path_config_source:
+                        path: /etc/envoy/sds/remote-certificate.yaml
+          filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: fixture
+                cluster: local-backend

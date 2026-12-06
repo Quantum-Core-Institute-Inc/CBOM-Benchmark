@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: billing-ca, namespace: demo}
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIC1DCCAbygAwIBAgIJAI65t2FuIzwnMA0GCSqGSIb3DQEBCwUAMB8xHTAbBgNV
+    BAMMFEJlbmNobWFyayBGaXh0dXJlIENBMB4XDTI2MTIwNjE3MzAzNFoXDTM2MTIw
+    MzE3MzAzNFowHzEdMBsGA1UEAwwUQmVuY2htYXJrIEZpeHR1cmUgQ0EwggEiMA0G
+    CSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDLusv3I3waKkytxAoldV/ix8WNRRll
+    u2HXQXSZ5jswuwO5AGVkzdbAPaTgMvrYr00Lfhr10wWz7O3ssbcXtzX1IPPDr9Ra
+    eDIhawnwbE0tbEkRl2whUC/7zUYRIGsr9q34YJPNkqR5m6zyyQUHmpw6jmjxVVCg
+    FlwDOmX4YwyUj/lZOMxzOXDmWk2E4DyBgkbC7Mjd2NE381TOvnm5HRNmga23DAwL
+    eXizffAzk3m2eBXw7DMU8Amg3nDMARYly9wsxym9GRX9BIp55m3rKzEmvpVB54rO
+    JKj2a3YXA48Tby+kbh/UQq1qWgfhkH/fjZa+jPk1z7v9LWuTSnlJOlS9AgMBAAGj
+    EzARMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBABpZCy+Tmy/L
+    axxCcL0FtJIAS2Z6ZE7QCj9GxQgKfGt6uKis5Cf6tKyKWV1B1aV+84j9kllywgps
+    lqAMRvyOMnhR14pSelKqKRnjK/raioce0oJ8EM2jnpvnVIHqgvxTI8htXfY/Blam
+    UKOYzVzRf51H+pUW0me/KRWDtWA7StvHFOu1oUmRLFzKgNwDizo6l0SJdwVR/99s
+    nT4CrOPcjum15vPFDeQ4HI4vQLWiJgw5YiHQwyTT88WVRrJboy8X5snVMturdBCW
+    Ot8dnJCnlf3gAPknVzenxYj4h0DL141cAkDB5c2UFwXpZMA2KuXZE1atJvpsBI8j
+    KBTo+DKhIR8=
+    -----END CERTIFICATE-----
