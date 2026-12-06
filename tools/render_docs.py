@@ -226,13 +226,14 @@ def grep_tier_block() -> str:
     return "\n".join(rows) + "\n\nRanges run across the languages in each row.\n"
 
 
-def comparison() -> tuple[str, dict]:
-    sc = {n: load(p) for n, p in COMPARISON["scanners"]}
+def comparison(extra: list[tuple[str, str]] | None = None) -> tuple[str, dict]:
+    scanners = list(COMPARISON["scanners"]) + (extra or [])
+    sc = {n: load(p) for n, p in scanners}
     bl = {n: load(p) for n, p in COMPARISON["baselines"]}
-    problems = compare.eligibility({**sc, **bl})
+    problems = compare.eligibility({**sc, **bl}, allow_scoped=True)
     if problems:
         raise Stale("comparison: " + "; ".join(problems))
-    return compare.render(sc, bl)
+    return compare.render(sc, bl, allow_scoped=True)
 
 
 def comparison_block(ms: dict) -> str:
@@ -261,9 +262,9 @@ def comparison_block(ms: dict) -> str:
             "no declared scopes. Full tables, by language and tier, in `reports/comparison.md`.\n")
 
 
-def render_all() -> dict[str, str]:
+def render_all(extra: list[tuple[str, str]] | None = None) -> dict[str, str]:
     """-> {repo-relative path: full new text}"""
-    md, ms = comparison()
+    md, ms = comparison(extra)
     blocks = {"calibration-points": calibration_block(), "grep-by-tier": grep_tier_block(),
               "comparison": comparison_block(ms), "operations": operations_block()}
     out = {"reports/comparison.md": md, "reports/comparison.json": compare.to_json(ms)}
@@ -284,9 +285,14 @@ def render_all() -> dict[str, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if anything is out of date; write nothing")
+    ap.add_argument("--add-scanner", action="append", default=[], help='"Name=path/to/scorecard.json" to add a column without editing COMPARISON')
     a = ap.parse_args()
     try:
-        out = render_all()
+        extra = []
+        for spec in a.add_scanner:
+            name, path = spec.split("=", 1)
+            extra.append((name.strip(), path.strip()))
+        out = render_all(extra or None)
         ev = evidence_problems()
         if ev:
             raise Stale("evidence bundles out of step with the release scorecards: " + "; ".join(ev))
