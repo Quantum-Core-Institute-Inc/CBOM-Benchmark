@@ -7,9 +7,9 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Methodology 2.3](https://img.shields.io/badge/methodology-2.3-informational.svg)](METHODOLOGY.md)
 
-**Version:** 2.6.6 · **Author:** Quantum Core Institute · **License:** Apache-2.0 ([LICENSE](LICENSE))
+**Version:** 2.6.8 · **Author:** Quantum Core Institute · **License:** Apache-2.0 ([LICENSE](LICENSE))
 
-2.6.6 measures QCI PQC Scanner v2.3.4.5, which reads TLS cipher suites, minified JavaScript, compiled Java and native binaries: 76.6% recall (62.2% for v2.3.4.3), parameters correct on 92.7% of detections, no false positives. Every published number was measured on this release by `tools/release_run.sh`. cryptoscan and qScan return to the comparison when their bundles are rerun on 2.6.6. See [CHANGELOG.md](CHANGELOG.md).
+2.6.8 maps certificate signature names (sha384WithRSAEncryption → SHA-384) and restamps the gates. Measured QCI results (v2.3.4.7 through main) are recorded in the changelog; the comparison table regenerates when `tools/release_run.sh` rebuilds the scorecards. See [CHANGELOG.md](CHANGELOG.md). See [CHANGELOG.md](CHANGELOG.md).
 
 [Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
 
