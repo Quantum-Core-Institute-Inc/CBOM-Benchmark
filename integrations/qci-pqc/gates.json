@@ -62,7 +62,7 @@
     "corpus": "9ecce20d59d14efb",
     "scorer": "0dead3635a2ae115",
     "policy": "nist:c78f618c306e7d48",
-    "adapter": "d7bcb0b0b9338fe1"
+    "adapter": "44288942b10d85dc"
   },
   "set_from": [
     "reports/qci-pqc/scorecard.json"
