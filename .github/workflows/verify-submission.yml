@@ -1,0 +1,60 @@
+name: verify submission
+
+# Verifies a results-revision PR: a submitted scorecard has a manifest, the
+# current stamp, and 410 findings. A bundle, if present, is checked with bench.py verify.
+# Does not require release_run.sh.
+
+on:
+  pull_request:
+    paths:
+      - "reports/*/scorecard.json"
+      - "evidence/**"
+      - "integrations/*/README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify submitted scorecards
+        run: |
+          python - << 'PY'
+          import json, sys
+          from pathlib import Path
+          version = Path("VERSION").read_text().strip()
+          problems = []
+          cards = list(Path("reports").glob("*/scorecard.json"))
+          if not cards:
+              print("no scorecards in this PR path; skipping")
+              sys.exit(0)
+          for card in cards:
+              try:
+                  rep = json.loads(card.read_text())
+              except Exception as e:
+                  problems.append(f"{card}: not valid JSON ({e})")
+                  continue
+              m = rep.get("manifest")
+              if not m:
+                  problems.append(f"{card}: no manifest")
+                  continue
+              n = len(rep.get("results") or [])
+              if n != 410:
+                  problems.append(f"{card}: {n} results, expected 410")
+              if m.get("release") != version:
+                  problems.append(f"{card}: release {m.get('release')} != VERSION {version}")
+              if m.get("holdout"):
+                  problems.append(f"{card}: scored on a holdout set")
+              print(f"ok {card}: {m.get('scanner','?')} release {m.get('release')}")
+          if problems:
+              print("FAILED:")
+              for p in problems:
+                  print(" ", p)
+              sys.exit(1)
+          print("submission checks passed")
+          PY

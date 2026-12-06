@@ -32,3 +32,24 @@ If your scanner does not emit CycloneDX 1.6 natively, add an adapter under `tool
 - The stamp (release, methodology, finding set, answer-key hash) must match the release being scored.
 - Declared scope is allowed and will be labeled.
 - Results are published as measured; gate failures stay visible.
+
+## Results revision
+
+A submission that adds a scanner column is a **results revision**. It does not change the methodology, the corpus, or the scorer. Label the PR `results-revision`.
+
+### Checklist
+
+- [ ] CycloneDX 1.6 CBOM produced against the released corpus
+- [ ] `python tools/bench.py verify <bundle>` passes
+- [ ] Scorecard has a manifest with the current release, methodology, answer-key, corpus, and scorer hashes
+- [ ] No declared scope (or `--allow-scoped` is justified)
+- [ ] `reports/<scanner>/scorecard.json` and `integrations/<scanner>/README.md` added
+- [ ] Entry added to `COMPARISON["scanners"]` in `tools/render_docs.py`
+- [ ] PR labeled `results-revision`
+
+A reviewer merges it. No `release_run.sh` is required. The comparison regenerates with:
+
+```bash
+python tools/render_docs.py --add-scanner "YourScanner=reports/your-scanner/scorecard.json"
+```
+
