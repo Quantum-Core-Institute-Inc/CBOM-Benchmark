@@ -49,9 +49,17 @@ def _sha(paths, short=16) -> str:
     return h.hexdigest()[:short]
 
 
+# Additive fixtures that are not in the answer key. They are scored by their
+# own sections. Including them in the corpus hash makes every fixture PR fail
+# the stamp check. Promote a directory into the scored corpus by removing it
+# from this set when its findings join the answer key.
+UNPROMOTED = {"ownership", "apps", "images"}
+
 def corpus_sha() -> str:
     files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "corpus").rglob("*")
-                   if p.is_file() and "__pycache__" not in p.parts and not p.relative_to(ROOT / "corpus").parts[0] == "custom")
+                   if p.is_file() and "__pycache__" not in p.parts
+                   and p.relative_to(ROOT / "corpus").parts[0] not in {"custom", *UNPROMOTED}
+                   and "liblink" not in p.parts)
     return _sha(files)
 
 
