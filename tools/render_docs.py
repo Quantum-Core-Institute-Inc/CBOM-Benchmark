@@ -40,6 +40,7 @@ GREP = "reports/baseline_grep.json"
 COMPARISON = {
     "scanners": [("QCI v2.3.4.5", "reports/qci-pqc/scorecard-full.json"),
                  ("cdxgen 12.9.3 (BOM)", "reports/cdxgen-12.9.3/scorecard.json"),
+                 ("cryptoscan 1.5.0", "reports/cryptoscan/scorecard.json"),
                  ("qScan 0.12.0", "reports/qscan/scorecard.json"),
                  # Third-party scanners: scored in .github/workflows/third-party-scanners.yml, bundle
                  # read and committed by a person (integrations/third-party/README.md).
