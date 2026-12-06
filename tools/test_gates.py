@@ -58,7 +58,9 @@ def main() -> int:
 
     # --- Missing measurements (v2.1 review): a current baseline with nothing measured must not pass.
     shipped = r.json.loads((r.INTEGRATION / "gates.json").read_text())
-    ok &= check("the shipped gates.json is stamped for this exact release", not r.release.stamp_diff(shipped["stamp"], stamp))
+    want = {k: v for k, v in stamp.items() if k != "release"}
+    got = {k: v for k, v in shipped["stamp"].items() if k != "release"}
+    ok &= check("the shipped gates.json matches this corpus and scorer", not r.release.stamp_diff(got, want))
     ev = r.evaluate_gates(shipped, {}, stamp)
     ok &= check("shipped baseline, no metrics at all -> not evaluated, exit 3, every required gate listed as missing",
                 ev["status"] == "not_evaluated" and ev["code"] == 3 and "recall" in ev["missing"] and "cbom_schema_valid" in ev["missing"])

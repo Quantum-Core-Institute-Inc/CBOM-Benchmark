@@ -28,7 +28,7 @@ The CBOM Benchmark uses **patch-level releases** for ordinary work. The current 
 
 Every scorecard and evidence bundle records a stamp (`tools/release.py`):
 
-- release (VERSION; a results revision in `REVISION` is not part of the stamp)
+- release (VERSION; recorded, not enforced — a label, not a comparability gate)
 - methodology
 - findings count + finding-set hash
 - answer-key hash
@@ -40,7 +40,7 @@ Every scorecard and evidence bundle records a stamp (`tools/release.py`):
 
 ## Next release
 
-The next release is **2.6.7**. Subsequent ordinary work stays on the 2.6 line until a deliberate methodology or breaking change.
+The current release is **2.6.10**. A version bump does not invalidate a scorecard. The corpus, answer-key, scorer, and policy hashes do.
 
 ## Measuring a release
 
