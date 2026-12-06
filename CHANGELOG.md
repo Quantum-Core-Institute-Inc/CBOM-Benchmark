@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.8 (2026-12-05): SHA-384 signature mapping
+
+Methodology stays 2.3. Patch on the 2.6 line.
+
+- Adapter maps `sha384WithRSAEncryption` to SHA-384 (#55).
+- Gates adapter hash restamped (#56).
+- Measured QCI results recorded (#57). Comparison regen still requires `tools/release_run.sh`.
+
+
 ## Measured (not yet published in comparison)
 
 Scored locally against 2.6.7. Comparison table still shows QCI v2.3.4.7 until `tools/release_run.sh` rebuilds the scorecards and bundles.
