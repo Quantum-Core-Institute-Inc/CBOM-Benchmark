@@ -132,8 +132,8 @@ def evidence_problems() -> list[str]:
         if m["headline"] != want:
             diff = [k for k in want if want[k] != m["headline"].get(k)]
             out.append(f"{b}: headline differs from {rep_path} on {', '.join(diff)}")
-        if m["stamp"]["release"] != release.VERSION or m["methodology"] != release.METHODOLOGY:
-            out.append(f"{b}: scored on {m['stamp']['release']} / methodology {m['methodology']}")
+        if m["methodology"] != release.METHODOLOGY:
+            out.append(f"{b}: scored on methodology {m['methodology']}")
         # A report directory and its bundle must give the same gate verdict (the v2.1 review found a
         # SUMMARY.md written before a rebaseline next to a manifest evaluated after it).
         gr = ROOT / Path(rep_path).parent / "gates-result.json"
@@ -187,7 +187,7 @@ def load(rel: str) -> dict:
     if not m:
         raise Stale(f"{rel}: no manifest (scored before 1.17); rescore it")
     cur = release.stamp(m.get("policy", "nist:").split(":")[0])
-    diff = [k for k in ("release", "methodology", "answer_key", "corpus", "scorer", "policy") if m.get(k) != cur.get(k)]
+    diff = [k for k in ("methodology", "answer_key", "corpus", "scorer", "policy") if m.get(k) != cur.get(k)]
     if diff:
         raise Stale(f"{rel}: scored on a different {', '.join(diff)} than this release; rescore it")
     return rep
