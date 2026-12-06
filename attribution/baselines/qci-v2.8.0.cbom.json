@@ -1,0 +1,3131 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a56cce9b-9c56-53b4-b5db-ac36f30f492e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T18:47:09.243684+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qci-pqc-scan",
+          "version": "2.8.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "corpus",
+      "name": "corpus"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:62bba721-4c8c-5373-b45f-9393f21c77f2",
+      "name": "AES",
+      "description": "Merged from 3 scanners",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/auth/direct.py",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0001"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Merged from 3 scanners"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qci:finding:1aed0118-6db5-5469-8ad8-7a74104ed1b0",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/auth/requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0002"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c"
+        }
+      ],
+      "version": "48.0.0",
+      "purl": "pkg:pypi/cryptography@48.0.0"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:030de0ab-92b9-5d56-a3bc-d20f61592cb5",
+      "name": "SHA-256",
+      "description": "SHA-256 (safe_symmetric)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "SHA-256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/auth/stdlib.py",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0003"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "SHA-256"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "SHA-256"
+        },
+        {
+          "name": "qci:notes",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:05ea2239-cb9e-534c-88d3-7454aed9e946",
+      "name": "AES",
+      "description": "Merged from 3 scanners",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/billing/direct.py",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0004"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Merged from 3 scanners"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:a64654f1-68e1-59e6-b896-1403f1500d5d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qci:finding:57490d92-f5f0-5581-a7bf-b01ee8653b05",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/billing/requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0005"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:a64654f1-68e1-59e6-b896-1403f1500d5d"
+        }
+      ],
+      "version": "42.0.8",
+      "purl": "pkg:pypi/cryptography@42.0.8"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:758d48ad-3e20-5cb9-8483-bb1c09b65955",
+      "name": "AES",
+      "description": "Merged from 4 scanners",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/dispatch/providers.py",
+            "line": 7
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0006"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Merged from 4 scanners"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qci:finding:f4d30846-c14f-54b7-b099-304f1fdf8ec4",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/dispatch/requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0007"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f"
+        }
+      ],
+      "version": "48.0.0",
+      "purl": "pkg:pypi/cryptography@48.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "qci:finding:497426e8-845d-5382-a784-a48fd257476d",
+      "name": "pycryptodome",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/dispatch/requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0008"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f"
+        }
+      ],
+      "version": "3.21.0",
+      "purl": "pkg:pypi/pycryptodome@3.21.0"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:eb1bfafc-ab55-5044-82ff-62ee63ad2df8",
+      "name": "AES",
+      "description": "Merged from 3 scanners",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/range/direct.py",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0009"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Merged from 3 scanners"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:abd08c7e-6c4c-5704-ba11-d2686575c680"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "qci:finding:cbe71847-015f-50ff-bbbc-681a7139ca36",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/services/range/requirements.txt",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0010"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:applicationRef",
+          "value": "qci:application:abd08c7e-6c4c-5704-ba11-d2686575c680"
+        }
+      ],
+      "version": "42",
+      "purl": "pkg:pypi/cryptography@42"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:c20375e8-03a9-5a3d-8b2f-878791f6fa9d",
+      "name": "AES",
+      "description": "Merged from 3 scanners",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "graph/shared/sealing.py",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "source"
+        },
+        {
+          "name": "qci:agility",
+          "value": "code"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0011"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "safe_symmetric"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "GCM"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Merged from 3 scanners"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "resistant"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "0"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:04d8933d-d86c-56ab-a255-6bcfb79af0cf",
+      "name": "TLS-1.0",
+      "description": "Listener/legacy-listener.common_tls_context.tls_params.tls_minimum_protocol_version: TLSv1_0.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/envoy/listeners.yaml",
+            "line": 28
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0012"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Listener/legacy-listener"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "common_tls_context.tls_params.tls_minimum_protocol_version"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "TLSv1_0"
+        },
+        {
+          "name": "qci:tlsMinimumVersion",
+          "value": "TLSv1.0"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "weak"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_0"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_0"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Listener/legacy-listener.common_tls_context.tls_params.tls_minimum_protocol_version: TLSv1_0."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "35"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:1cbc860f-dede-5514-b34c-6d2820c030c9",
+      "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "description": "Migrate key establishment to ML-KEM-768 (FIPS 203). Use hybrid (e.g. X25519+ML-KEM) during transition.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/envoy/listeners.yaml",
+            "line": 29
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0013"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Listener/legacy-listener"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "common_tls_context.tls_params.cipher_suites[0]"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "ECDHE-RSA-AES128-SHA"
+        },
+        {
+          "name": "qci:tlsCipherSuite",
+          "value": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ECDHE-RSA-AES128-SHA"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ECDHE-RSA-AES128-SHA"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Listener/legacy-listener.common_tls_context.tls_params.cipher_suites[0]: ECDHE-RSA-AES128-SHA."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "50"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Phase 2\u20133 (Prioritize & Select) \u2192 Phase 5\u20136 (Implement & Deploy)"
+        },
+        {
+          "name": "qci:timeline",
+          "value": "Deprecated after 2030 (IR 8547); Disallowed after 2035 (IR 8547); Federal high-value key establishment: 31 Dec 2030; Federal high-value signatures: 31 Dec 2031"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:fdee3fc2-f086-5d7d-bfc9-c91dbb3096f5",
+      "name": "TLS-1.2",
+      "description": "Listener/modern-listener.common_tls_context.tls_params.tls_minimum_protocol_version: TLSv1_2.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/envoy/listeners.yaml",
+            "line": 53
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0014"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Listener/modern-listener"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "common_tls_context.tls_params.tls_minimum_protocol_version"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "TLSv1_2"
+        },
+        {
+          "name": "qci:tlsMinimumVersion",
+          "value": "TLSv1.2"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_2"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_2"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Listener/modern-listener.common_tls_context.tls_params.tls_minimum_protocol_version: TLSv1_2."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "15"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:bfb95269-f5be-5f81-991f-238f91d44c03",
+      "name": "TLS-1.3",
+      "description": "Listener/modern-listener.common_tls_context.tls_params.tls_maximum_protocol_version: TLSv1_3.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/envoy/listeners.yaml",
+            "line": 54
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0015"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Listener/modern-listener"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "common_tls_context.tls_params.tls_maximum_protocol_version"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "TLSv1_3"
+        },
+        {
+          "name": "qci:tlsMaximumVersion",
+          "value": "TLSv1.3"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_3"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "TLSv1_3"
+        },
+        {
+          "name": "qci:notes",
+          "value": "Listener/modern-listener.common_tls_context.tls_params.tls_maximum_protocol_version: TLSv1_3."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "15"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:04aac204-e9c3-54e5-b188-0a8e329c650f",
+      "name": "Envoy-TLS-Policy",
+      "description": "Listener/modern-listener.common_tls_context.tls_certificate_sds_secret_configs[0]: The external SDS source is outside checked-in listener resolution..",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/envoy/listeners.yaml",
+            "line": 55
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0016"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Listener/modern-listener"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "common_tls_context.tls_certificate_sds_secret_configs[0]"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:policyReference",
+          "value": "remote-certificate"
+        },
+        {
+          "name": "qci:policyReferenceResolution",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:policyResolutionNote",
+          "value": "The external SDS source is outside checked-in listener resolution."
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": "Listener/modern-listener.common_tls_context.tls_certificate_sds_secret_configs[0]: The external SDS source is outside checked-in listener resolution.."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "45"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:34ce6e15-d528-5397-9146-b0bd2ce0b8c4",
+      "name": "Kubernetes-TLS-Policy",
+      "description": "BackendTLSPolicy/demo/billing-upstream.spec.validation.caCertificateRefs[0]: reference ConfigMap/demo/billing-ca matches infra/kubernetes/billing-ca.yaml:5.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/kubernetes/backend-ca.yaml",
+            "line": 9
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0017"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "BackendTLSPolicy/demo/billing-upstream"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "spec.validation.caCertificateRefs[0]"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "TLS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:policyReference",
+          "value": "ConfigMap/demo/billing-ca"
+        },
+        {
+          "name": "qci:policyValuePath",
+          "value": "infra/kubernetes/billing-ca.yaml"
+        },
+        {
+          "name": "qci:policyValueLine",
+          "value": "5"
+        },
+        {
+          "name": "qci:policyReferenceResolution",
+          "value": "resolved"
+        },
+        {
+          "name": "qci:tlsValidationHostname",
+          "value": "billing.example.invalid"
+        },
+        {
+          "name": "qci:infrastructureTargets",
+          "value": "Service/demo/billing"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": "BackendTLSPolicy/demo/billing-upstream.spec.validation.caCertificateRefs[0]: reference ConfigMap/demo/billing-ca matches infra/kubernetes/billing-ca.yaml:5."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "30"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0",
+      "name": "RSA",
+      "description": "Migrate signatures to ML-DSA-65 (FIPS 204). Use SLH-DSA (FIPS 205) for root/firmware. Consider hybrid.",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=Benchmark Fixture CA",
+          "issuerName": "CN=Benchmark Fixture CA",
+          "notValidAfter": "2036-12-03T17:30:34+00:00",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2026-12-06T17:30:34+00:00",
+          "subjectPublicKeyRef": "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0:public-key",
+          "signatureAlgorithmRef": "qci:finding:9e697980-0aa5-5c5a-9e65-14cae6560546"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/kubernetes/billing-ca.yaml",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0018"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": "CN=Benchmark Fixture CA"
+        },
+        {
+          "name": "qci:not_after",
+          "value": "2036-12-03"
+        },
+        {
+          "name": "qci:key_size",
+          "value": "RSA-2048"
+        },
+        {
+          "name": "qci:notes",
+          "value": "RSA-2048 certificate; signature sha256 (1.2.840.113549.1.1.11); subject=CN=Benchmark Fixture CA; notAfter=2036-12-03; signature=sha256WithRSAEncryption"
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "80"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Phase 2\u20133 (Prioritize & Select) \u2192 Phase 5\u20136 (Implement & Deploy)"
+        },
+        {
+          "name": "qci:timeline",
+          "value": "Deprecated after 2030 (IR 8547); Disallowed after 2035 (IR 8547); Federal high-value key establishment: 31 Dec 2030; Federal high-value signatures: 31 Dec 2031"
+        },
+        {
+          "name": "qci:signatureFamily",
+          "value": "SHA-256"
+        }
+      ],
+      "components": [
+        {
+          "type": "cryptographic-asset",
+          "bom-ref": "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0:public-key",
+          "name": "RSA subject public key",
+          "cryptoProperties": {
+            "assetType": "related-crypto-material",
+            "relatedCryptoMaterialProperties": {
+              "type": "public-key",
+              "algorithmRef": "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0:public-key:algorithm",
+              "size": 2048
+            }
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "bom-ref": "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0:public-key:algorithm",
+          "name": "RSA",
+          "cryptoProperties": {
+            "assetType": "algorithm",
+            "algorithmProperties": {
+              "primitive": "signature",
+              "parameterSetIdentifier": "2048",
+              "cryptoFunctions": [
+                "verify"
+              ],
+              "nistQuantumSecurityLevel": 0
+            },
+            "oid": "1.2.840.113549.1.1.1"
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "bom-ref": "qci:finding:9e697980-0aa5-5c5a-9e65-14cae6560546",
+          "name": "sha256WithRSAEncryption",
+          "description": "Certificate signature algorithm sha256WithRSAEncryption",
+          "cryptoProperties": {
+            "assetType": "algorithm",
+            "algorithmProperties": {
+              "primitive": "signature",
+              "cryptoFunctions": [
+                "sign",
+                "verify"
+              ],
+              "nistQuantumSecurityLevel": 0
+            },
+            "oid": "1.2.840.113549.1.1.11"
+          },
+          "properties": [
+            {
+              "name": "qci:provenance",
+              "value": "config"
+            },
+            {
+              "name": "qci:agility",
+              "value": "config"
+            },
+            {
+              "name": "qci:findingId",
+              "value": "QCI-0019"
+            },
+            {
+              "name": "qci:ticketStatus",
+              "value": "pending"
+            },
+            {
+              "name": "qci:missingTicketFields",
+              "value": "owner,system,data_lifetime"
+            },
+            {
+              "name": "qci:owner",
+              "value": ""
+            },
+            {
+              "name": "qci:system",
+              "value": ""
+            },
+            {
+              "name": "qci:dataLifetime",
+              "value": ""
+            },
+            {
+              "name": "qci:quantum_status",
+              "value": "vulnerable"
+            },
+            {
+              "name": "qci:risk_category",
+              "value": ""
+            },
+            {
+              "name": "qci:protocol",
+              "value": ""
+            },
+            {
+              "name": "qci:key_size",
+              "value": "SHA-256"
+            },
+            {
+              "name": "qci:curve",
+              "value": ""
+            },
+            {
+              "name": "qci:subject",
+              "value": ""
+            },
+            {
+              "name": "qci:not_after",
+              "value": ""
+            },
+            {
+              "name": "qci:key_size",
+              "value": "SHA-256"
+            },
+            {
+              "name": "qci:notes",
+              "value": "Certificate signature algorithm SHA-256"
+            },
+            {
+              "name": "qci:quantum_resistance",
+              "value": "vulnerable"
+            },
+            {
+              "name": "qci:confidence",
+              "value": "0.9"
+            },
+            {
+              "name": "qci:priority_score",
+              "value": "80"
+            },
+            {
+              "name": "qci:migration_phase",
+              "value": "Phase 2\u20133 (Prioritize & Select) \u2192 Phase 5\u20136 (Implement & Deploy)"
+            },
+            {
+              "name": "qci:timeline",
+              "value": "Deprecated after 2030 (IR 8547); Disallowed after 2035 (IR 8547); Federal high-value signatures: 31 Dec 2031"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:4bd71710-0fb2-5d15-82aa-32a3d47c959a",
+      "name": "X509-Cert",
+      "description": "X509-Cert (unknown)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "X509-Cert",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/kubernetes/billing-ca.yaml",
+            "line": 6
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0020"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": ""
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.7"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "30"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:5f7c2f1b-1581-5bd1-8979-638d37be7578",
+      "name": "Kubernetes-TLS-Policy",
+      "description": "Ingress/demo/storefront.spec.tls[0].secretName: Referenced certificate material was not found in the checked-in manifests..",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/kubernetes/ingress.yaml",
+            "line": 10
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0021"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "Ingress/demo/storefront"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "spec.tls[0].secretName"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:policyReference",
+          "value": "Secret/demo/storefront-tls"
+        },
+        {
+          "name": "qci:policyReferenceResolution",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:policyResolutionNote",
+          "value": "Referenced certificate material was not found in the checked-in manifests."
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": "Ingress/demo/storefront.spec.tls[0].secretName: Referenced certificate material was not found in the checked-in manifests.."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "25"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:3cf36cc7-6c36-523a-9b94-ff35fea0fc2d",
+      "name": "AWS-ELB-TLS-Policy",
+      "description": "aws_lb_listener.local_policy.ssl_policy: AWS documents a minimum of TLSv1.2 for the configured policy ELBSecurityPolicy-TLS13-1-2-2021-06.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/terraform/cross_file_listener.tf",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0022"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "aws_lb_listener.local_policy"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "ssl_policy"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "resolved"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:policyReference",
+          "value": "local.edge_tls_policy"
+        },
+        {
+          "name": "qci:policyValuePath",
+          "value": "infra/terraform/locals.tf"
+        },
+        {
+          "name": "qci:policyValueLine",
+          "value": "2"
+        },
+        {
+          "name": "qci:tlsMinimumVersion",
+          "value": "TLSv1.2"
+        },
+        {
+          "name": "qci:tlsProtocolSource",
+          "value": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:notes",
+          "value": "aws_lb_listener.local_policy.ssl_policy: AWS documents a minimum of TLSv1.2 for the configured policy ELBSecurityPolicy-TLS13-1-2-2021-06."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "45"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:80bf3e53-7747-5664-b90f-b515b3c1c588",
+      "name": "AWS-ELB-TLS-Policy",
+      "description": "aws_lb_listener.external.ssl_policy: The policy value could not be resolved from checked-in literals and locals.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/terraform/input_listener.tf",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0023"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "aws_lb_listener.external"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "ssl_policy"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:policyReference",
+          "value": "var.edge_tls_policy"
+        },
+        {
+          "name": "qci:policyResolutionNote",
+          "value": "The policy value could not be resolved from checked-in literals and locals."
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": "aws_lb_listener.external.ssl_policy: The policy value could not be resolved from checked-in literals and locals."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.8"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "15"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:2674cfe6-7336-5b9a-8476-53f2f3d74654",
+      "name": "AWS-ELB-TLS-Policy",
+      "description": "aws_lb_listener.legacy.ssl_policy: AWS documents a minimum of TLSv1.0 for the configured policy ELBSecurityPolicy-2016-08.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/terraform/listeners.tf",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0024"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "pending"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": "owner,system,data_lifetime"
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "aws_lb_listener.legacy"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "ssl_policy"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "ELBSecurityPolicy-2016-08"
+        },
+        {
+          "name": "qci:policyValuePath",
+          "value": "infra/terraform/listeners.tf"
+        },
+        {
+          "name": "qci:policyValueLine",
+          "value": "5"
+        },
+        {
+          "name": "qci:tlsMinimumVersion",
+          "value": "TLSv1.0"
+        },
+        {
+          "name": "qci:tlsProtocolSource",
+          "value": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "weak"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-2016-08"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-2016-08"
+        },
+        {
+          "name": "qci:notes",
+          "value": "aws_lb_listener.legacy.ssl_policy: AWS documents a minimum of TLSv1.0 for the configured policy ELBSecurityPolicy-2016-08."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "vulnerable"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "20"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:2b52de77-3ea1-50ea-adb2-2d3cff408e6a",
+      "name": "AWS-ELB-TLS-Policy",
+      "description": "aws_lb_listener.modern.ssl_policy: AWS documents a minimum of TLSv1.2 for the configured policy ELBSecurityPolicy-TLS13-1-2-2021-06.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/terraform/listeners.tf",
+            "line": 20
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0025"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "aws_lb_listener.modern"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "ssl_policy"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "declared"
+        },
+        {
+          "name": "qci:tlsPolicy",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:policyValuePath",
+          "value": "infra/terraform/listeners.tf"
+        },
+        {
+          "name": "qci:policyValueLine",
+          "value": "20"
+        },
+        {
+          "name": "qci:tlsMinimumVersion",
+          "value": "TLSv1.2"
+        },
+        {
+          "name": "qci:tlsProtocolSource",
+          "value": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+        },
+        {
+          "name": "qci:notes",
+          "value": "aws_lb_listener.modern.ssl_policy: AWS documents a minimum of TLSv1.2 for the configured policy ELBSecurityPolicy-TLS13-1-2-2021-06."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "15"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "qci:finding:69beb41a-be99-5621-9bb7-900cf18d9b9f",
+      "name": "AWS-ELB-TLS-Policy",
+      "description": "aws_lb_listener.omitted.ssl_policy: The listener omits ssl_policy. The provider default is not evaluated.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "infra/terraform/omitted_listener.tf",
+            "line": 4
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qci:provenance",
+          "value": "config"
+        },
+        {
+          "name": "qci:agility",
+          "value": "config"
+        },
+        {
+          "name": "qci:findingId",
+          "value": "QCI-0026"
+        },
+        {
+          "name": "qci:ticketStatus",
+          "value": "not_applicable"
+        },
+        {
+          "name": "qci:missingTicketFields",
+          "value": ""
+        },
+        {
+          "name": "qci:owner",
+          "value": ""
+        },
+        {
+          "name": "qci:system",
+          "value": ""
+        },
+        {
+          "name": "qci:dataLifetime",
+          "value": ""
+        },
+        {
+          "name": "qci:infrastructureResource",
+          "value": "aws_lb_listener.omitted"
+        },
+        {
+          "name": "qci:infrastructureField",
+          "value": "ssl_policy"
+        },
+        {
+          "name": "qci:listenerProtocol",
+          "value": "HTTPS"
+        },
+        {
+          "name": "qci:policyResolution",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:policyResolutionNote",
+          "value": "The listener omits ssl_policy. The provider default is not evaluated."
+        },
+        {
+          "name": "qci:quantum_status",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:risk_category",
+          "value": ""
+        },
+        {
+          "name": "qci:protocol",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:curve",
+          "value": ""
+        },
+        {
+          "name": "qci:subject",
+          "value": ""
+        },
+        {
+          "name": "qci:not_after",
+          "value": ""
+        },
+        {
+          "name": "qci:key_size",
+          "value": ""
+        },
+        {
+          "name": "qci:notes",
+          "value": "aws_lb_listener.omitted.ssl_policy: The listener omits ssl_policy. The provider default is not evaluated."
+        },
+        {
+          "name": "qci:quantum_resistance",
+          "value": "unknown"
+        },
+        {
+          "name": "qci:confidence",
+          "value": "0.8"
+        },
+        {
+          "name": "qci:priority_score",
+          "value": "15"
+        },
+        {
+          "name": "qci:migration_phase",
+          "value": "Review"
+        },
+        {
+          "name": "qci:timeline",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c",
+      "name": "graph/services/auth",
+      "properties": [
+        {
+          "name": "qci:applicationPath",
+          "value": "graph/services/auth"
+        },
+        {
+          "name": "qci:applicationManifest",
+          "value": "graph/services/auth/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "qci:application:a64654f1-68e1-59e6-b896-1403f1500d5d",
+      "name": "graph/services/billing",
+      "properties": [
+        {
+          "name": "qci:applicationPath",
+          "value": "graph/services/billing"
+        },
+        {
+          "name": "qci:applicationManifest",
+          "value": "graph/services/billing/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f",
+      "name": "graph/services/dispatch",
+      "properties": [
+        {
+          "name": "qci:applicationPath",
+          "value": "graph/services/dispatch"
+        },
+        {
+          "name": "qci:applicationManifest",
+          "value": "graph/services/dispatch/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "qci:application:abd08c7e-6c4c-5704-ba11-d2686575c680",
+      "name": "graph/services/range",
+      "properties": [
+        {
+          "name": "qci:applicationPath",
+          "value": "graph/services/range"
+        },
+        {
+          "name": "qci:applicationManifest",
+          "value": "graph/services/range/pyproject.toml"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "corpus",
+      "dependsOn": [
+        "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c",
+        "qci:application:a64654f1-68e1-59e6-b896-1403f1500d5d",
+        "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f",
+        "qci:application:abd08c7e-6c4c-5704-ba11-d2686575c680",
+        "qci:finding:c20375e8-03a9-5a3d-8b2f-878791f6fa9d",
+        "qci:finding:04d8933d-d86c-56ab-a255-6bcfb79af0cf",
+        "qci:finding:1cbc860f-dede-5514-b34c-6d2820c030c9",
+        "qci:finding:fdee3fc2-f086-5d7d-bfc9-c91dbb3096f5",
+        "qci:finding:bfb95269-f5be-5f81-991f-238f91d44c03",
+        "qci:finding:04aac204-e9c3-54e5-b188-0a8e329c650f",
+        "qci:finding:34ce6e15-d528-5397-9146-b0bd2ce0b8c4",
+        "qci:finding:54b518e7-bc6e-5ea2-b2b9-1f5d562282c0",
+        "qci:finding:4bd71710-0fb2-5d15-82aa-32a3d47c959a",
+        "qci:finding:5f7c2f1b-1581-5bd1-8979-638d37be7578",
+        "qci:finding:3cf36cc7-6c36-523a-9b94-ff35fea0fc2d",
+        "qci:finding:80bf3e53-7747-5664-b90f-b515b3c1c588",
+        "qci:finding:2674cfe6-7336-5b9a-8476-53f2f3d74654",
+        "qci:finding:2b52de77-3ea1-50ea-adb2-2d3cff408e6a",
+        "qci:finding:69beb41a-be99-5621-9bb7-900cf18d9b9f"
+      ]
+    },
+    {
+      "ref": "qci:application:bababe7d-edf2-5ca7-bd93-6bf77b023b4c",
+      "dependsOn": [
+        "qci:finding:62bba721-4c8c-5373-b45f-9393f21c77f2",
+        "qci:finding:1aed0118-6db5-5469-8ad8-7a74104ed1b0",
+        "qci:finding:030de0ab-92b9-5d56-a3bc-d20f61592cb5"
+      ]
+    },
+    {
+      "ref": "qci:application:a64654f1-68e1-59e6-b896-1403f1500d5d",
+      "dependsOn": [
+        "qci:finding:05ea2239-cb9e-534c-88d3-7454aed9e946",
+        "qci:finding:57490d92-f5f0-5581-a7bf-b01ee8653b05"
+      ]
+    },
+    {
+      "ref": "qci:application:0f9819b1-fafb-51fd-b80f-f2a84b6dab0f",
+      "dependsOn": [
+        "qci:finding:758d48ad-3e20-5cb9-8483-bb1c09b65955",
+        "qci:finding:f4d30846-c14f-54b7-b099-304f1fdf8ec4",
+        "qci:finding:497426e8-845d-5382-a784-a48fd257476d"
+      ]
+    },
+    {
+      "ref": "qci:application:abd08c7e-6c4c-5704-ba11-d2686575c680",
+      "dependsOn": [
+        "qci:finding:eb1bfafc-ab55-5044-82ff-62ee63ad2df8",
+        "qci:finding:cbe71847-015f-50ff-bbbc-681a7139ca36"
+      ]
+    }
+  ]
+}
