@@ -98,6 +98,9 @@ def metrics(rep: dict) -> dict:
         "Actionable recall": pct(sum(1 for r in det if r.get("ticket_ready")), n),
         "Detected, due by 2030 (NIST)": f"{sum(1 for r in det if (r.get('due') or '9999') <= '2030-12-31')}"
                                         f"/{sum(1 for r in res if (r.get('due') or '9999') <= '2030-12-31')}",
+        "Config recall": (rep.get("config_completeness") or {}).get("config_recall"),
+        "Config complete (of detected config)": (rep.get("config_completeness") or {}).get("config_pct"),
+        "Holdout gap": (rep.get("holdout") or {}).get("overfit_gap"),
     }
     lib = rep.get("libraries")
     if lib:
@@ -177,7 +180,8 @@ def render(scanners: dict, baselines: dict, allow_scoped: bool = False) -> tuple
     for key in ["Findings", "Recall", "Recall incl. signals", "At primary site", "Parameters correct (of detected)",
                 "Precision", "False positives", "  in negative controls", "PQC over-claims", "PQC by standard name (of detected PQC)", "System fixture: routable (of detected)",
                 "System fixture: asset links",
-                "Ticket-ready (of detected)", "Actionable recall", "Detected, due by 2030 (NIST)"]:
+                "Ticket-ready (of detected)", "Actionable recall", "Detected, due by 2030 (NIST)",
+                "Config recall", "Config complete (of detected config)", "Holdout gap"]:
         is_pct = key not in ("Findings", "False positives", "  in negative controls", "PQC over-claims",
                              "Detected, due by 2030 (NIST)")
         md.append(f"| {key} | " + " | ".join(fmt(ms[c][key], is_pct) for c in cols) + " |")
