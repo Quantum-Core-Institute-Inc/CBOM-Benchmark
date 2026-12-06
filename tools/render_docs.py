@@ -38,7 +38,7 @@ CALIBRATION = [
 ]
 GREP = "reports/baseline_grep.json"
 COMPARISON = {
-    "scanners": [("QCI v2.5.0", "reports/qci-v2.5.0/scorecard.json"),
+    "scanners": [("QCI v2.3.4.5", "reports/qci-pqc/scorecard-full.json"),
                  ("cdxgen 12.9.3 (BOM)", "reports/cdxgen-12.9.3/scorecard.json"),
                  ("cryptoscan 1.5.0", "reports/cryptoscan/scorecard.json"),
                  ("qScan 0.12.0", "reports/qscan/scorecard.json"),
@@ -245,6 +245,9 @@ def comparison_block(ms: dict) -> str:
             ("Recall", "Recall", True),
             ("Recall incl. signals", "incl. findings reported without an algorithm name", True),
             ("Parameters correct (of detected)", "Parameters correct (of detected)", True),
+            ("Config recall", "Config recall", True),
+            ("Config complete (of detected config)", "Config complete (of detected)", True),
+            ("Holdout gap", "Holdout gap (overfit)", True),
             ("Precision", "Precision", True),
             ("False positives", "False positives", False),
             ("PQC over-claims", "PQC over-claims", False),
