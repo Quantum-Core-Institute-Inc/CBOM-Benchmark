@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.10 (2026-12-06): additive fixtures
+
+Fixtures for what the scanner added in v2.7.0 and v3.0.0. None are in the answer key. The 410-finding denominator is unchanged.
+
+- `corpus/ownership/` — owner present and absent; ticket gating
+- `corpus/apps/` — two apps, application boundary grouping
+- `corpus/deps/liblink/` — a finding linked to its library
+- `corpus/images/openssl-flat/` — flattened image layer with an OpenSSL package
+- `corpus_sha()` excludes these directories until their findings join the answer key
+- Methodology unchanged at 2.3
+
+
 ## 2.6.9 (2026-12-06): neutral instrument
 
 The benchmark is a neutral instrument. QCI is one column.
