@@ -11,7 +11,7 @@ Methodology stays 2.3. Patch on the 2.6 line.
 
 ## Measured (not yet published in comparison)
 
-Scored locally against 2.6.7. Comparison table still shows QCI v2.3.4.7 until `tools/release_run.sh` rebuilds the scorecards and bundles.
+Scored locally against 2.6.7. The comparison table was refreshed to 2.6.8 with QCI v2.5.0, cryptoscan, qScan, and cdxgen 12.9.3.
 
 | Scanner | Recall | Precision | Params | PQC | SHA-384 | Notes |
 |---------|--------|-----------|--------|-----|---------|-------|
