@@ -37114,7 +37114,7 @@
     }
   ],
   "manifest": {
-    "release": "2.3.0",
+    "release": "2.6.9",
     "methodology": "2.3",
     "findings": 393,
     "answer_key": "2f17a192a63dc53a",
