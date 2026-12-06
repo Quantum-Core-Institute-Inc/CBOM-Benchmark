@@ -50,7 +50,7 @@ EXACT = {
     # The scanner has reported RC4 under this name since before 2.3.4.1 and the table lacked it, so
     # its RC4 detections scored as misses. Added in adapter 1.2.
     "RC4": "RC4",
-    "SHA-384": "SHA-384", "SHA3-256": "SHA3-256", "SHA3-384": "SHA3-384", "SHA3-512": "SHA3-512", "TEA": "TEA", "TLS-1.0": "TLS-1.0", "TLS-1.1": "TLS-1.1", "TLS-1.2": "TLS-1.2", "TLS-1.3": "TLS-1.3",
+    "SHA-384": "SHA-384", "sha384WithRSAEncryption": "SHA-384", "SHA3-256": "SHA3-256", "SHA3-384": "SHA3-384", "SHA3-512": "SHA3-512", "TEA": "TEA", "TLS-1.0": "TLS-1.0", "TLS-1.1": "TLS-1.1", "TLS-1.2": "TLS-1.2", "TLS-1.3": "TLS-1.3",
     "X25519MLKEM768": "X25519MLKEM768", "SecP256r1MLKEM768": "SecP256r1MLKEM768",
     "SecP384r1MLKEM1024": "SecP384r1MLKEM1024", "sntrup761x25519": "sntrup761x25519",
     "sha256WithRSAEncryption": "sha256WithRSAEncryption", "sha1WithRSAEncryption": "sha1WithRSAEncryption",
