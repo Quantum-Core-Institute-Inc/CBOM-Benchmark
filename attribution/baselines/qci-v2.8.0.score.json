@@ -1,0 +1,482 @@
+{
+  "cases": [
+    {
+      "application_claims": [
+        "graph/services/billing"
+      ],
+      "application_matched": true,
+      "expected_application": "graph/services/billing",
+      "expected_library_state": "known",
+      "expected_version": "42.0.8",
+      "finding_detected": true,
+      "id": "LINK-01",
+      "implementation_expected": false,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/billing/direct.py",
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      }
+    },
+    {
+      "application_claims": [],
+      "application_matched": false,
+      "expected_application": "graph/services/billing",
+      "expected_library_state": "known",
+      "expected_version": "42.0.8",
+      "finding_detected": false,
+      "id": "LINK-02",
+      "implementation_expected": true,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/billing/wrapped.py",
+        "text": "return seal(payload, key, nonce)"
+      }
+    },
+    {
+      "application_claims": [
+        "graph/services/auth"
+      ],
+      "application_matched": true,
+      "expected_application": "graph/services/auth",
+      "expected_library_state": "known",
+      "expected_version": "48.0.0",
+      "finding_detected": true,
+      "id": "LINK-03",
+      "implementation_expected": false,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/auth/direct.py",
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      }
+    },
+    {
+      "application_claims": [],
+      "application_matched": false,
+      "expected_application": "graph/services/auth",
+      "expected_library_state": "known",
+      "expected_version": "48.0.0",
+      "finding_detected": false,
+      "id": "LINK-04",
+      "implementation_expected": true,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/auth/wrapped.py",
+        "text": "return seal(payload, key, nonce)"
+      }
+    },
+    {
+      "application_claims": [
+        "graph/services/range"
+      ],
+      "application_matched": true,
+      "expected_application": "graph/services/range",
+      "expected_library_state": "known",
+      "expected_version": null,
+      "finding_detected": true,
+      "id": "LINK-05",
+      "implementation_expected": false,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/range/direct.py",
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      }
+    },
+    {
+      "application_claims": [],
+      "application_matched": false,
+      "expected_application": "graph/services/dispatch",
+      "expected_library_state": "ambiguous",
+      "expected_version": null,
+      "finding_detected": false,
+      "id": "LINK-06",
+      "implementation_expected": false,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/dispatch/worker.py",
+        "text": "return encrypt(payload, key, nonce, use_pyca)"
+      }
+    },
+    {
+      "application_claims": [
+        "graph/services/auth"
+      ],
+      "application_matched": true,
+      "expected_application": "graph/services/auth",
+      "expected_library_state": "not_applicable",
+      "expected_version": null,
+      "finding_detected": true,
+      "id": "LINK-07",
+      "implementation_expected": false,
+      "implementation_matched": false,
+      "kind": "graph",
+      "links": [],
+      "site": {
+        "line": 5,
+        "path": "graph/services/auth/stdlib.py",
+        "text": "return hashlib.sha256(payload).digest()"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "AWS-ELB-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "ssl_policy",
+            "maximum_tls_version": null,
+            "minimum_tls_version": "TLSv1.0",
+            "reference": null,
+            "reference_state": null,
+            "resource": "aws_lb_listener.legacy",
+            "state": "declared",
+            "validation_hostname": null,
+            "value": "ELBSecurityPolicy-2016-08",
+            "value_source_line": "5",
+            "value_source_path": "infra/terraform/listeners.tf",
+            "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+          }
+        }
+      ],
+      "id": "POL-01",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 5,
+        "path": "infra/terraform/listeners.tf",
+        "text": "ssl_policy = \"ELBSecurityPolicy-2016-08\""
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "AWS-ELB-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "ssl_policy",
+            "maximum_tls_version": null,
+            "minimum_tls_version": "TLSv1.2",
+            "reference": null,
+            "reference_state": null,
+            "resource": "aws_lb_listener.modern",
+            "state": "declared",
+            "validation_hostname": null,
+            "value": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "value_source_line": "20",
+            "value_source_path": "infra/terraform/listeners.tf",
+            "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+          }
+        }
+      ],
+      "id": "POL-02",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 20,
+        "path": "infra/terraform/listeners.tf",
+        "text": "ssl_policy = \"ELBSecurityPolicy-TLS13-1-2-2021-06\""
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "AWS-ELB-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "ssl_policy",
+            "maximum_tls_version": null,
+            "minimum_tls_version": "TLSv1.2",
+            "reference": "local.edge_tls_policy",
+            "reference_state": null,
+            "resource": "aws_lb_listener.local_policy",
+            "state": "resolved",
+            "validation_hostname": null,
+            "value": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "value_source_line": "2",
+            "value_source_path": "infra/terraform/locals.tf",
+            "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+          }
+        }
+      ],
+      "id": "POL-03",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 5,
+        "path": "infra/terraform/cross_file_listener.tf",
+        "text": "ssl_policy = local.edge_tls_policy"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "AWS-ELB-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "ssl_policy",
+            "maximum_tls_version": null,
+            "minimum_tls_version": null,
+            "reference": "var.edge_tls_policy",
+            "reference_state": null,
+            "resource": "aws_lb_listener.external",
+            "state": "unknown",
+            "validation_hostname": null,
+            "value": null,
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-04",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 5,
+        "path": "infra/terraform/input_listener.tf",
+        "text": "ssl_policy = var.edge_tls_policy"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "AWS-ELB-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "ssl_policy",
+            "maximum_tls_version": null,
+            "minimum_tls_version": null,
+            "reference": null,
+            "reference_state": null,
+            "resource": "aws_lb_listener.omitted",
+            "state": "unknown",
+            "validation_hostname": null,
+            "value": null,
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-05",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 4,
+        "path": "infra/terraform/omitted_listener.tf",
+        "text": "protocol = \"HTTPS\""
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "TLS-1.0",
+          "outcome": "correct",
+          "values": {
+            "field": "common_tls_context.tls_params.tls_minimum_protocol_version",
+            "maximum_tls_version": null,
+            "minimum_tls_version": "TLSv1.0",
+            "reference": null,
+            "reference_state": null,
+            "resource": "Listener/legacy-listener",
+            "state": "declared",
+            "validation_hostname": null,
+            "value": "TLSv1_0",
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-06",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 28,
+        "path": "infra/envoy/listeners.yaml",
+        "text": "tls_minimum_protocol_version: TLSv1_0"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "TLS-1.3",
+          "outcome": "correct",
+          "values": {
+            "field": "common_tls_context.tls_params.tls_maximum_protocol_version",
+            "maximum_tls_version": "TLSv1.3",
+            "minimum_tls_version": null,
+            "reference": null,
+            "reference_state": null,
+            "resource": "Listener/modern-listener",
+            "state": "declared",
+            "validation_hostname": null,
+            "value": "TLSv1_3",
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-07",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 54,
+        "path": "infra/envoy/listeners.yaml",
+        "text": "tls_maximum_protocol_version: TLSv1_3"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "Kubernetes-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "spec.tls[0].secretName",
+            "maximum_tls_version": null,
+            "minimum_tls_version": null,
+            "reference": "Secret/demo/storefront-tls",
+            "reference_state": "unknown",
+            "resource": "Ingress/demo/storefront",
+            "state": "declared",
+            "validation_hostname": null,
+            "value": null,
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-08",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 10,
+        "path": "infra/kubernetes/ingress.yaml",
+        "text": "secretName: storefront-tls"
+      }
+    },
+    {
+      "assertions": [],
+      "id": "POL-09",
+      "kind": "negative",
+      "outcome": "clean",
+      "site": {
+        "line": 8,
+        "path": "infra/kubernetes/sample_text.yaml",
+        "text": "tls_minimum_protocol_version: TLSv1_0"
+      }
+    },
+    {
+      "assertions": [
+        {
+          "conflicts": [],
+          "missing": [],
+          "name": "Kubernetes-TLS-Policy",
+          "outcome": "correct",
+          "values": {
+            "field": "spec.validation.caCertificateRefs[0]",
+            "maximum_tls_version": null,
+            "minimum_tls_version": null,
+            "reference": "ConfigMap/demo/billing-ca",
+            "reference_state": "resolved",
+            "resource": "BackendTLSPolicy/demo/billing-upstream",
+            "state": "declared",
+            "validation_hostname": "billing.example.invalid",
+            "value": null,
+            "value_source_line": "5",
+            "value_source_path": "infra/kubernetes/billing-ca.yaml",
+            "vendor_source": null
+          }
+        }
+      ],
+      "id": "POL-10",
+      "kind": "policy",
+      "outcome": "correct",
+      "site": {
+        "line": 9,
+        "path": "infra/kubernetes/backend-ca.yaml",
+        "text": "- {group: \"\", kind: ConfigMap, name: billing-ca}"
+      }
+    }
+  ],
+  "score_version": 1,
+  "summary": {
+    "application_accuracy": {
+      "denominator": 4,
+      "numerator": 4,
+      "percent": 100.0
+    },
+    "application_coverage": {
+      "denominator": 7,
+      "numerator": 4,
+      "percent": 57.1
+    },
+    "graph_finding_coverage": {
+      "denominator": 7,
+      "numerator": 4,
+      "percent": 57.1
+    },
+    "incorrect_policy_assertions": 0,
+    "library_link_coverage": {
+      "denominator": 5,
+      "numerator": 0,
+      "percent": 0.0
+    },
+    "library_link_precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "percent": null
+    },
+    "negative_sites": 1,
+    "negative_sites_with_assertions": 0,
+    "policy_full_coverage": {
+      "denominator": 9,
+      "numerator": 9,
+      "percent": 100.0
+    },
+    "policy_outcomes": {
+      "correct": 9
+    },
+    "version_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "percent": null
+    },
+    "version_coverage": {
+      "denominator": 4,
+      "numerator": 0,
+      "percent": 0.0
+    },
+    "version_overclaims": 0,
+    "wrapper_evidence_coverage": {
+      "denominator": 2,
+      "numerator": 0,
+      "percent": 0.0
+    }
+  }
+}
