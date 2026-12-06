@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inline-example
+  namespace: demo
+data:
+  notes: |
+    tls_minimum_protocol_version: TLSv1_0

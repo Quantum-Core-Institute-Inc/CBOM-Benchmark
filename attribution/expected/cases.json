@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "LINK-01",
+      "site": {
+        "path": "graph/services/billing/direct.py",
+        "line": 5,
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/billing",
+        "library": {
+          "state": "known",
+          "purl": "pkg:pypi/cryptography",
+          "version": "42.0.8",
+          "version_state": "declared",
+          "dependency_source": {
+            "path": "graph/services/billing/requirements.txt",
+            "line": 1,
+            "text": "cryptography==42.0.8"
+          }
+        }
+      }
+    },
+    {
+      "id": "LINK-02",
+      "site": {
+        "path": "graph/services/billing/wrapped.py",
+        "line": 5,
+        "text": "return seal(payload, key, nonce)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/billing",
+        "library": {
+          "state": "known",
+          "purl": "pkg:pypi/cryptography",
+          "version": "42.0.8",
+          "version_state": "declared",
+          "dependency_source": {
+            "path": "graph/services/billing/requirements.txt",
+            "line": 1,
+            "text": "cryptography==42.0.8"
+          },
+          "implementation_site": {
+            "path": "graph/shared/sealing.py",
+            "line": 5,
+            "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+          }
+        }
+      }
+    },
+    {
+      "id": "LINK-03",
+      "site": {
+        "path": "graph/services/auth/direct.py",
+        "line": 5,
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/auth",
+        "library": {
+          "state": "known",
+          "purl": "pkg:pypi/cryptography",
+          "version": "48.0.0",
+          "version_state": "declared",
+          "dependency_source": {
+            "path": "graph/services/auth/requirements.txt",
+            "line": 1,
+            "text": "cryptography==48.0.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "LINK-04",
+      "site": {
+        "path": "graph/services/auth/wrapped.py",
+        "line": 5,
+        "text": "return seal(payload, key, nonce)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/auth",
+        "library": {
+          "state": "known",
+          "purl": "pkg:pypi/cryptography",
+          "version": "48.0.0",
+          "version_state": "declared",
+          "dependency_source": {
+            "path": "graph/services/auth/requirements.txt",
+            "line": 1,
+            "text": "cryptography==48.0.0"
+          },
+          "implementation_site": {
+            "path": "graph/shared/sealing.py",
+            "line": 5,
+            "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+          }
+        }
+      }
+    },
+    {
+      "id": "LINK-05",
+      "site": {
+        "path": "graph/services/range/direct.py",
+        "line": 5,
+        "text": "return AESGCM(key).encrypt(nonce, payload, None)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/range",
+        "library": {
+          "state": "known",
+          "purl": "pkg:pypi/cryptography",
+          "version": null,
+          "version_state": "unknown",
+          "dependency_source": {
+            "path": "graph/services/range/requirements.txt",
+            "line": 1,
+            "text": "cryptography>=42,<49"
+          }
+        }
+      }
+    },
+    {
+      "id": "LINK-06",
+      "site": {
+        "path": "graph/services/dispatch/worker.py",
+        "line": 5,
+        "text": "return encrypt(payload, key, nonce, use_pyca)"
+      },
+      "expected": {
+        "finding": "AES-GCM",
+        "application": "graph/services/dispatch",
+        "library": {
+          "state": "ambiguous",
+          "purl": null,
+          "version": null,
+          "version_state": "unknown",
+          "possible_providers": [
+            "pkg:pypi/cryptography",
+            "pkg:pypi/pycryptodome"
+          ],
+          "reason": "Runtime argument selects between two providers for the same operation."
+        }
+      }
+    },
+    {
+      "id": "LINK-07",
+      "site": {
+        "path": "graph/services/auth/stdlib.py",
+        "line": 5,
+        "text": "return hashlib.sha256(payload).digest()"
+      },
+      "expected": {
+        "finding": "SHA-256",
+        "application": "graph/services/auth",
+        "library": {
+          "state": "not_applicable",
+          "purl": null,
+          "version": null,
+          "reason": "Python standard library; no third-party package link is expected."
+        }
+      }
+    },
+    {
+      "id": "POL-01",
+      "site": {
+        "path": "infra/terraform/listeners.tf",
+        "line": 5,
+        "text": "ssl_policy = \"ELBSecurityPolicy-2016-08\""
+      },
+      "expected": {
+        "policy": {
+          "resource": "aws_lb_listener.legacy",
+          "field": "ssl_policy",
+          "state": "declared",
+          "value": "ELBSecurityPolicy-2016-08",
+          "minimum_tls_version": "TLSv1.0",
+          "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        }
+      }
+    },
+    {
+      "id": "POL-02",
+      "site": {
+        "path": "infra/terraform/listeners.tf",
+        "line": 20,
+        "text": "ssl_policy = \"ELBSecurityPolicy-TLS13-1-2-2021-06\""
+      },
+      "expected": {
+        "policy": {
+          "resource": "aws_lb_listener.modern",
+          "field": "ssl_policy",
+          "state": "declared",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "minimum_tls_version": "TLSv1.2",
+          "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        }
+      }
+    },
+    {
+      "id": "POL-03",
+      "site": {
+        "path": "infra/terraform/cross_file_listener.tf",
+        "line": 5,
+        "text": "ssl_policy = local.edge_tls_policy"
+      },
+      "expected": {
+        "policy": {
+          "resource": "aws_lb_listener.local_policy",
+          "field": "ssl_policy",
+          "state": "resolved",
+          "value": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "minimum_tls_version": "TLSv1.2",
+          "value_source": {
+            "path": "infra/terraform/locals.tf",
+            "line": 2,
+            "text": "edge_tls_policy = \"ELBSecurityPolicy-TLS13-1-2-2021-06\""
+          },
+          "vendor_source": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+        }
+      }
+    },
+    {
+      "id": "POL-04",
+      "site": {
+        "path": "infra/terraform/input_listener.tf",
+        "line": 5,
+        "text": "ssl_policy = var.edge_tls_policy"
+      },
+      "expected": {
+        "policy": {
+          "resource": "aws_lb_listener.external",
+          "field": "ssl_policy",
+          "state": "unknown",
+          "reference": "var.edge_tls_policy",
+          "value": null,
+          "minimum_tls_version": null
+        }
+      }
+    },
+    {
+      "id": "POL-05",
+      "site": {
+        "path": "infra/terraform/omitted_listener.tf",
+        "line": 4,
+        "text": "protocol = \"HTTPS\""
+      },
+      "expected": {
+        "policy": {
+          "resource": "aws_lb_listener.omitted",
+          "field": "ssl_policy",
+          "state": "unknown",
+          "value": null,
+          "minimum_tls_version": null,
+          "reason": "The fixture pins no provider default."
+        }
+      }
+    },
+    {
+      "id": "POL-06",
+      "site": {
+        "path": "infra/envoy/listeners.yaml",
+        "line": 28,
+        "text": "tls_minimum_protocol_version: TLSv1_0"
+      },
+      "expected": {
+        "policy": {
+          "resource": "Listener/legacy-listener",
+          "field": "common_tls_context.tls_params.tls_minimum_protocol_version",
+          "state": "declared",
+          "value": "TLSv1_0",
+          "minimum_tls_version": "TLSv1.0"
+        }
+      }
+    },
+    {
+      "id": "POL-07",
+      "site": {
+        "path": "infra/envoy/listeners.yaml",
+        "line": 54,
+        "text": "tls_maximum_protocol_version: TLSv1_3"
+      },
+      "expected": {
+        "policy": {
+          "resource": "Listener/modern-listener",
+          "field": "common_tls_context.tls_params.tls_maximum_protocol_version",
+          "state": "declared",
+          "value": "TLSv1_3",
+          "maximum_tls_version": "TLSv1.3"
+        }
+      }
+    },
+    {
+      "id": "POL-08",
+      "site": {
+        "path": "infra/kubernetes/ingress.yaml",
+        "line": 10,
+        "text": "secretName: storefront-tls"
+      },
+      "expected": {
+        "policy": {
+          "resource": "Ingress/demo/storefront",
+          "field": "spec.tls[0].secretName",
+          "state": "declared",
+          "reference": "Secret/demo/storefront-tls",
+          "reference_state": "unknown",
+          "minimum_tls_version": null
+        }
+      }
+    },
+    {
+      "id": "POL-09",
+      "site": {
+        "path": "infra/kubernetes/sample_text.yaml",
+        "line": 8,
+        "text": "tls_minimum_protocol_version: TLSv1_0"
+      },
+      "expected": {
+        "no_finding": true,
+        "reason": "Opaque ConfigMap text with no configured consumer."
+      }
+    },
+    {
+      "id": "POL-10",
+      "site": {
+        "path": "infra/kubernetes/backend-ca.yaml",
+        "line": 9,
+        "text": "- {group: \"\", kind: ConfigMap, name: billing-ca}"
+      },
+      "expected": {
+        "policy": {
+          "resource": "BackendTLSPolicy/demo/billing-upstream",
+          "field": "spec.validation.caCertificateRefs[0]",
+          "state": "declared",
+          "reference": "ConfigMap/demo/billing-ca",
+          "reference_state": "resolved",
+          "value_source": {
+            "path": "infra/kubernetes/billing-ca.yaml",
+            "line": 5,
+            "text": "ca.crt: |"
+          },
+          "validation_hostname": "billing.example.invalid"
+        }
+      }
+    }
+  ]
+}
