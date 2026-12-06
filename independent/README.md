@@ -10,3 +10,14 @@ Run the scanner on `corpus/`. A finding is correct when its family matches the f
 
 ## Why it exists
 The published numbers are from the project's own testbench. This is a second corpus. It is small on purpose. It is the number someone else can rerun.
+
+## First score
+
+QCI 2.3.6, scored 2026-12-05.
+
+| | |
+|--|--|
+| Recall | 17 of 17 |
+| Precision | 100%. Zero false positives. |
+
+It is small. It is not the testbench. It is the number someone else can rerun.
