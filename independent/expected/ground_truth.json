@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "file": "py_rsa.py",
+      "family": "RSA"
+    },
+    {
+      "file": "py_aes.py",
+      "family": "AES"
+    },
+    {
+      "file": "py_sha1.py",
+      "family": "SHA-1"
+    },
+    {
+      "file": "py_sha3.py",
+      "family": "SHA3-256"
+    },
+    {
+      "file": "java_aes.java",
+      "family": "AES"
+    },
+    {
+      "file": "java_rsa.java",
+      "family": "RSA"
+    },
+    {
+      "file": "java_des.java",
+      "family": "3DES"
+    },
+    {
+      "file": "go_rsa.go",
+      "family": "RSA"
+    },
+    {
+      "file": "go_sha256.go",
+      "family": "SHA-256"
+    },
+    {
+      "file": "js_md5.js",
+      "family": "MD5"
+    },
+    {
+      "file": "js_aes.js",
+      "family": "AES"
+    },
+    {
+      "file": "cs_sha384.cs",
+      "family": "SHA-384"
+    },
+    {
+      "file": "cs_rsa.cs",
+      "family": "RSA"
+    },
+    {
+      "file": "c_evp.c",
+      "family": "AES"
+    },
+    {
+      "file": "c_sha3.c",
+      "family": "SHA3-256"
+    },
+    {
+      "file": "conf_tls.conf",
+      "family": "TLS-1.0"
+    },
+    {
+      "file": "conf_ssh.conf",
+      "family": "RSA"
+    }
+  ]
+}
