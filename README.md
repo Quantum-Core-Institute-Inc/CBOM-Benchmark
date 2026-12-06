@@ -1,4 +1,4 @@
-# QCI CBOM Benchmark
+# CBOM Benchmark
 
 > A graded test corpus and scoring harness for Cryptographic Bill of Materials (CBOM) scanners. It scores a scanner's CycloneDX 1.6 output against 410 known findings. Not a certification.
 
@@ -9,9 +9,9 @@
 
 **Version:** 2.6.8 · **Author:** Quantum Core Institute · **License:** Apache-2.0 ([LICENSE](LICENSE))
 
-2.6.8 maps certificate signature names (sha384WithRSAEncryption → SHA-384) and restamps the gates. Measured QCI results (v2.3.4.7 through main) are recorded in the changelog; the comparison table regenerates when `tools/release_run.sh` rebuilds the scorecards. See [CHANGELOG.md](CHANGELOG.md). See [CHANGELOG.md](CHANGELOG.md).
+A graded corpus and scoring harness for any scanner that emits a CycloneDX 1.6 CBOM. It scores 410 known findings and reports where a scanner fails: by tier, language, algorithm, and parameter completeness. Not a certification. See [CHANGELOG.md](CHANGELOG.md).
 
-[Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
+[Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Submit results](THIRD_PARTY.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
 
 ## What it does
 
