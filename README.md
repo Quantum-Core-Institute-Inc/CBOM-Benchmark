@@ -11,7 +11,7 @@
 
 A graded corpus and scoring harness for any scanner that emits a CycloneDX 1.6 CBOM. It scores 410 known findings and reports where a scanner fails: by tier, language, algorithm, and parameter completeness. Not a certification. See [CHANGELOG.md](CHANGELOG.md).
 
-[Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Submit results](THIRD_PARTY.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
+[Release notes](CHANGELOG.md) · [Methodology](METHODOLOGY.md) · [Versioning](VERSIONING.md) · [Parameter cheat-sheet](PARAMETER_CHEATSHEET.md) · [Results](reports/comparison.md) · [Submit results](THIRD_PARTY.md) · [Contract](CONTRACT.md) · [Evidence](evidence/) · [Holdout sets](HOLDOUT.md) · [Bring your own code](BYOC.md)
 
 ## What it does
 
