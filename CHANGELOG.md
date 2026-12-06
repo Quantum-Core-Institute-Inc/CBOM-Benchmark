@@ -1,5 +1,19 @@
 # Changelog
 
+## Measured (not yet published in comparison)
+
+Scored locally against 2.6.7. Comparison table still shows QCI v2.3.4.7 until `tools/release_run.sh` rebuilds the scorecards and bundles.
+
+| Scanner | Recall | Precision | Params | PQC | SHA-384 | Notes |
+|---------|--------|-----------|--------|-----|---------|-------|
+| v2.3.4.7 | 79.0% | 99.7% | 92.6% | 38/44 | 0/3 | Binary honesty passes |
+| v2.3.4.8 | 81.0% | 97.1% | 92.8% | 40/44 | 0/3 | LMS/XMSS complete; 10 FP |
+| v2.3.5 | 83.9% | 97.2% | 93.0% | 39/44 | 3/3 | SHA-384 closed; PQ-AS-04 dropped |
+| main (+#285) | 84.1% | 96.6% | 93.0% | 40/44 | 3/3 | Signature-both restores PQ-AS-04 |
+
+Full comparison regeneration requires `tools/release_run.sh` by the release owner.
+
+
 ## 2.6.7 (2026-11-25): publish QCI v2.3.4.7 measurement
 
 Methodology stays 2.3. Patch release on the 2.6 line.
