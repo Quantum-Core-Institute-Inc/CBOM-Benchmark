@@ -283,6 +283,10 @@ Grep by tier, which is the shape to expect from a weak scanner:
 Ranges run across the languages in each row.
 <!-- /generated:grep-by-tier -->
 
+The primary false-positive count uses the shipped corpus scope. The application, ownership,
+image and library-link fixtures are scored in their dedicated sections until their findings
+are promoted into the primary answer key.
+
 > **Grep is the floor.** The reference run proves the scorer agrees with the answer key. The grep
 > run is what regular expressions get with no analysis at all. A commercial scanner that can't beat
 > it on parameters and precision is a grep with a logo. The names-only row is the answer key with
