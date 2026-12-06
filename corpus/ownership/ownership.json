@@ -1,0 +1,6 @@
+{
+  "defaults": {"system": "benchmark", "data_lifetime": "7 years"},
+  "applications": {
+    "ownership/owned": {"owner": "payments-team"}
+  }
+}
