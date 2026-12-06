@@ -5,7 +5,7 @@ modules (cbomlib, truth, release) and by the scripts that use neither.
 """
 import sys
 
-MIN = (3, 11)
+MIN = (3, 10)
 if sys.version_info < MIN:
     sys.exit(f"CBOM Testbench needs Python {MIN[0]}.{MIN[1]} or later; this is {sys.version.split()[0]}. "
              "See README, Quick start.")
