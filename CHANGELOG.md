@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.6.9 (2026-12-06): neutral instrument
+
+The benchmark is a neutral instrument. QCI is one column.
+
+- Title is CBOM Benchmark. QCI is a participant.
+- Comparison has five columns: QCI v2.5.0, cryptoscan 1.5.0, qScan 0.12.0, cdxgen 12.9.3 (BOM), grep baseline.
+- `CONTRACT.md` freezes the scorecard schema, the detection contract, the stamp rule, and the adapter rule.
+- A results revision no longer needs `release_run.sh`: label, checklist, `--add-scanner`, and a verify workflow.
+- Config completeness and holdout gap are rows in the comparison.
+- CBOMkit-theia added as an asset-scanner column.
+- Methodology unchanged at 2.3.
+
+
 ## 2.6.8 (2026-12-05): SHA-384 signature mapping
 
 Methodology stays 2.3. Patch on the 2.6 line.
