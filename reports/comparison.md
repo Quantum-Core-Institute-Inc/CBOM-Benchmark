@@ -23,6 +23,9 @@ Testbench 2.6.8, policy nist:c78f618c306e7d48, answer key b0867a4029ea0c56, scor
 | Ticket-ready (of detected) | 91.6% | 81.0% | 35.9% | 17.3% | 51.3% |
 | Actionable recall | 82.9% | 4.1% | 12.4% | 3.2% | 34.4% |
 | Detected, due by 2030 (NIST) | 84/95 | 5/95 | 43/95 | 18/95 | 65/95 |
+| Config recall | 98.4% | 0.0% | 21.0% | 9.7% | 46.8% |
+| Config complete (of detected config) | 100.0% | n/a | 53.8% | 16.7% | 79.3% |
+| Holdout gap | n/a | n/a | n/a | n/a | n/a |
 
 ## Crypto libraries (dependency manifests)
 
